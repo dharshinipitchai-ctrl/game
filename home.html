@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:linear-gradient(to right,#0f2027,#203a43,#2c5364);
+    color:white;
+    text-align:center;
+}
+
+/* NAVBAR */
+.nav{
+    background:#111;
+    padding:15px;
+    display:flex;
+    justify-content:space-between;
+}
+
+.logo{
+    color:#00f7ff;
+    font-weight:bold;
+}
+
+.menu a{
+    color:white;
+    margin:0 10px;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.menu a:hover{
+    color:#00f7ff;
+}
+
+/* MAIN */
+.main{
+    margin-top:60px;
+}
+
+.main h1{
+    font-size:60px;
+    color:#00f7ff;
+}
+
+.main p{
+    font-size:20px;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+    gap:30px;
+}
+
+.card{
+    background:#111;
+    padding:30px;
+    width:250px;
+    border-radius:10px;
+    box-shadow:0 0 15px #00f7ff;
+}
+
+button{
+    margin-top:15px;
+    padding:12px;
+    width:100%;
+    border:none;
+    background:#00f7ff;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#00c3cc;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="nav">
+    <div class="logo">⚡ Tic Tac Toe</div>
+
+    <div class="menu">
+        <a href="home.html">Home</a>
+        <a href="friend.html">Offline</a>
+        <a href="computer.html">Bot</a>
+        <a href="logout.html">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <h1>Welcome to Tic Tac Toe</h1>
+    <p>Play with friend or computer 🎮</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>👥 1v1 Offline</h3>
+            <p>Play with your friend</p>
+            <button onclick="friend()">Start Game</button>
+        </div>
+
+        <div class="card">
+            <h3>🤖 Play vs Bot</h3>
+            <p>Play with computer</p>
+            <button onclick="bot()">Start Game</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function friend(){
+    window.location.href = "friend.html";
+}
+
+function bot(){
+    window.location.href = "computer.html";
+}
+</script>
+
+</body>
+</html>

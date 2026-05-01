@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Friend Match</title>
+
+<style>
+body{
+    text-align:center;
+    background:#0f2027;
+    color:white;
+    font-family:Arial;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+}
+
+h1{
+    color:#00f7ff;
+    margin-top:20px;
+}
+
+#players{
+    color:#ffffff;
+    margin-top:10px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    gap:10px;
+    justify-content:center;
+    margin-top:30px;
+}
+
+.cell{
+    width:100px;
+    height:100px;
+    background:#111;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:40px;
+    cursor:pointer;
+    box-shadow:0 0 10px #00f7ff;
+    border-radius:8px;
+}
+
+.cell:hover{
+    background:#222;
+}
+
+#status{
+    margin-top:20px;
+    color:#00f7ff;
+    font-size:28px;
+    font-weight:bold;
+    min-height:40px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 22px;
+    background:#00f7ff;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+    border-radius:6px;
+}
+
+button:hover{
+    background:#00c3cc;
+}
+
+a{
+    color:#00f7ff;
+    display:block;
+    margin-top:20px;
+    text-decoration:none;
+}
+
+/* Flower effect */
+.flower{
+    position:fixed;
+    top:-20px;
+    font-size:24px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(0) rotate(0deg);
+        opacity:1;
+    }
+    to{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Friend Game</h1>
+
+<h2 id="players"></h2>
+
+<div class="board" id="board"></div>
+
+<h2 id="status"></h2>
+
+<button onclick="restart()">🔄 Restart</button>
+
+<a href="home.html">⬅ Back Home</a>
+
+<!-- 🔊 MP4 SOUND -->
+<audio id="winSound">
+    <source src="win.mp4" type="audio/mp4">
+</audio>
+
+<audio id="drawSound">
+    <source src="draw.mp4" type="audio/mp4">
+</audio>
+
+<script>
+
+let p1 = localStorage.getItem("player1") || "Player 1";
+let p2 = localStorage.getItem("player2") || "Player 2";
+
+document.getElementById("players").innerText =
+p1 + " (X) vs " + p2 + " (O)";
+
+let board = ["","","","","","","","",""];
+let current = "X";
+let gameOver = false;
+
+let boardDiv = document.getElementById("board");
+
+/* Create board */
+for(let i=0;i<9;i++){
+    let cell = document.createElement("div");
+    cell.classList.add("cell");
+    cell.setAttribute("data-index",i);
+    cell.onclick = move;
+    boardDiv.appendChild(cell);
+}
+
+/* Player move */
+function move(){
+
+    let index = this.getAttribute("data-index");
+
+    if(board[index] == "" && !gameOver){
+
+        board[index] = current;
+        this.innerText = current;
+
+        checkWinner();
+
+        if(!gameOver){
+            current = current == "X" ? "O" : "X";
+        }
+    }
+}
+
+/* Winner check */
+function checkWinner(){
+
+    let win = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    for(let c of win){
+
+        let [a,b,d] = c;
+
+        if(board[a] && board[a] == board[b] && board[a] == board[d]){
+
+            let winner = board[a] == "X" ? p1 : p2;
+
+            document.getElementById("status").innerText =
+            "🎉 " + winner + " Wins!";
+
+            playSound("winSound");
+            flowerRain();
+
+            gameOver = true;
+            return;
+        }
+    }
+
+    if(!board.includes("")){
+
+        document.getElementById("status").innerText =
+        "🤝 Match Draw";
+
+        playSound("drawSound");
+
+        gameOver = true;
+    }
+}
+
+/* Sound play */
+function playSound(id){
+
+    let sound = document.getElementById(id);
+    sound.currentTime = 0;
+
+    let p = sound.play();
+
+    if(p !== undefined){
+        p.catch(()=>{});
+    }
+}
+
+/* Flower rain */
+function flowerRain(){
+
+    for(let i=0;i<30;i++){
+
+        let flower = document.createElement("div");
+        flower.classList.add("flower");
+        flower.innerHTML = "🌸";
+
+        flower.style.left = Math.random()*100 + "%";
+        flower.style.animationDuration =
+        (Math.random()*3+2) + "s";
+
+        document.body.appendChild(flower);
+
+        setTimeout(()=>{
+            flower.remove();
+        },4000);
+    }
+}
+
+/* Restart */
+function restart(){
+
+    board = ["","","","","","","","",""];
+    current = "X";
+    gameOver = false;
+
+    document.getElementById("status").innerText = "";
+
+    document.querySelectorAll(".cell").forEach(cell=>{
+        cell.innerText = "";
+    });
+}
+
+</script>
+
+</body>
+</html>

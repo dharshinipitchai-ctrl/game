@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Friend Game</title>
+
+<style>
+body{
+    text-align:center;
+    background:black;
+    color:white;
+    font-family:Arial;
+}
+select,button{
+    padding:10px;
+    margin:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>👥 Friend Game</h1>
+
+<h3>Your Name: <span id="me"></span></h3>
+
+<h3>Select Opponent</h3>
+
+<select id="friendList"></select>
+
+<br>
+<button onclick="startGame()">Start Game</button>
+
+<br><br>
+<a href="home.html">⬅ Back to Home</a>
+
+<script>
+
+// current user
+let currentUser = localStorage.getItem("currentUser");
+document.getElementById("me").innerText = currentUser;
+
+// get all users
+let users = JSON.parse(localStorage.getItem("users")) || {};
+let select = document.getElementById("friendList");
+
+// add users except current
+for(let u in users){
+    if(u !== currentUser){
+        let option = document.createElement("option");
+        option.value = u;
+        option.text = u;
+        select.appendChild(option);
+    }
+}
+
+function startGame(){
+    let friend = document.getElementById("friendList").value;
+
+    // save players
+    localStorage.setItem("player1", currentUser);
+    localStorage.setItem("player2", friend);
+
+    // go to game
+    window.location.href = "friendGame.html";
+}
+
+</script>
+
+</body>
+</html>

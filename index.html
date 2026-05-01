@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Game Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top, #0f2027, #000000);
+}
+
+/* CARD */
+.box{
+    width:320px;
+    padding:35px;
+    background:rgba(0,0,0,0.85);
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 0 25px #00f7ff;
+}
+
+/* TITLE */
+.box h2{
+    color:#00f7ff;
+    margin-bottom:20px;
+    font-size:26px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:8px;
+    background:#111;
+    color:white;
+    outline:none;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:#00f7ff;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* MESSAGE */
+#msg{
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* LINK */
+.link{
+    margin-top:10px;
+    display:block;
+    color:#00f7ff;
+    font-size:13px;
+    text-decoration:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎮 Game Login</h2>
+
+    <input type="text" id="user" placeholder="Enter Username">
+    <input type="password" id="pass" placeholder="Enter Password">
+
+    <button onclick="login()">LOGIN</button>
+
+    <p id="msg"></p>
+
+    <a href="#" class="link" onclick="forgot()">Forgot Password?</a>
+</div>
+
+<script>
+
+// 🔐 LOGIN FUNCTION
+function login(){
+    let user = document.getElementById("user").value.trim();
+    let pass = document.getElementById("pass").value.trim();
+
+    if(user !== "" && pass !== ""){
+
+        let users = JSON.parse(localStorage.getItem("users")) || {};
+
+        // save username + password
+        users[user] = pass;
+
+        localStorage.setItem("users", JSON.stringify(users));
+        localStorage.setItem("currentUser", user);
+
+        document.getElementById("msg").style.color = "lightgreen";
+        document.getElementById("msg").innerText = "Login Success 🎉";
+
+        setTimeout(()=>{
+            window.location.href = "home.html";
+        },1000);
+
+    } else {
+        document.getElementById("msg").style.color = "red";
+        document.getElementById("msg").innerText = "Enter details ❌";
+    }
+}
+
+
+// 🔑 FORGOT PASSWORD FUNCTION
+function forgot(){
+    let user = prompt("Enter your username:");
+
+    let users = JSON.parse(localStorage.getItem("users")) || {};
+
+    if(users[user]){
+        let newPass = prompt("Enter new password:");
+
+        if(newPass){
+            users[user] = newPass;
+            localStorage.setItem("users", JSON.stringify(users));
+
+            alert("Password updated successfully ✅");
+        }
+
+    } else {
+        alert("User not found ❌");
+    }
+}
+
+</script>
+
+</body>
+</html>
